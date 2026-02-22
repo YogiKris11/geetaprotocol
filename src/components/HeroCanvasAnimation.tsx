@@ -43,25 +43,75 @@ export const HeroCanvasAnimation: React.FC = () => {
     const render = (progress: number) => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 1;
-      ctx.shadowBlur = 20;
-      ctx.shadowColor = 'rgba(255, 255, 255, 0.3)';
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2;
       
-      const size = 300 + progress * 400;
-      const opacity = Math.max(0.1, 0.8 - progress);
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 0.5;
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = 'rgba(255, 255, 255, 0.1)';
+      
+      const opacity = Math.max(0.1, 0.7 - progress);
       ctx.globalAlpha = opacity;
       
       ctx.save();
-      ctx.translate(canvas.width / 2, canvas.height / 2);
-      ctx.rotate(progress * Math.PI * 2);
-      
-      for(let j = 0; j < 8; j++) {
+      ctx.translate(centerX, centerY + (progress * 150));
+      ctx.rotate(progress * Math.PI * 0.15);
+
+      // Spine (Rachis)
+      ctx.beginPath();
+      ctx.moveTo(0, 500);
+      ctx.lineTo(0, -450);
+      ctx.stroke();
+
+      // "Eye" of the feather (Ocellus)
+      for(let i = 0; i < 7; i++) {
         ctx.beginPath();
-        const innerSize = size * (0.1 + j * 0.1);
-        ctx.rect(-innerSize / 2, -innerSize / 1.5, innerSize, innerSize * 1.5);
+        const rx = (30 + i * 25) * (1 + progress * 0.5);
+        const ry = (40 + i * 35) * (1 + progress * 0.5);
+        ctx.ellipse(0, -320, rx, ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        
+        // Small detail dots on every second ring
+        if (i % 2 === 0) {
+          ctx.fillStyle = '#FFFFFF';
+          for (let d = 0; d < 12; d++) {
+            const angle = (d / 12) * Math.PI * 2;
+            ctx.beginPath();
+            ctx.arc(Math.cos(angle) * rx, -320 + Math.sin(angle) * ry, 0.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      // Barbs (Feather strands)
+      const barbCount = 60;
+      for (let i = 0; i < barbCount; i++) {
+        const y = -260 + (i * 12);
+        const curveIntensity = 120 * Math.sin((i / barbCount) * Math.PI);
+        const stretch = 1 + progress * 1.5;
+        
+        // Right Side Barbs
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.bezierCurveTo(
+          curveIntensity * stretch, y - 20, 
+          curveIntensity * 2 * stretch, y - 60, 
+          curveIntensity * 2.5 * stretch, y - 120
+        );
+        ctx.stroke();
+
+        // Left Side Barbs
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.bezierCurveTo(
+          -curveIntensity * stretch, y - 20, 
+          -curveIntensity * 2 * stretch, y - 60, 
+          -curveIntensity * 2.5 * stretch, y - 120
+        );
         ctx.stroke();
       }
+      
       ctx.restore();
     };
 
@@ -125,7 +175,7 @@ export const HeroCanvasAnimation: React.FC = () => {
               Duty. Execution. <br /> Detachment.
             </h2>
             <p className="text-lg md:text-xl text-muted-foreground font-mono">
-              Code is action. The outcome is secondary.
+              Action is the path. The outcome is the shadow.
             </p>
           </motion.div>
 
