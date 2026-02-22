@@ -6,7 +6,7 @@ import { HeroCanvasAnimation } from '@/components/HeroCanvasAnimation';
 import { AboutMe } from '@/components/AboutMe';
 import { ProjectCard } from '@/components/ProjectCard';
 import { FinalCTA } from '@/components/FinalCTA';
-import { SkillsArsenal } from '@/components/SkillsArsenal';
+import { DualityScroll } from '@/components/DualityScroll';
 import { wisdomNodes } from '@/app/data/projects';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 
@@ -46,8 +46,8 @@ export default function Home() {
         <AboutMe />
       </section>
 
-      <section id="structure" className="relative">
-        <SkillsArsenal />
+      <section id="crucible" className="relative">
+        <DualityScroll />
       </section>
 
       <section id="manifestations" ref={wisdomRef} className="relative h-[450vh] bg-black">
