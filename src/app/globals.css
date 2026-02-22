@@ -5,26 +5,26 @@
 
 @layer base {
   :root {
-    --background: 0 0% 2%;
-    --foreground: 0 0% 95%;
-    --card: 0 0% 6%;
-    --card-foreground: 0 0% 95%;
-    --popover: 0 0% 4%;
-    --popover-foreground: 0 0% 95%;
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 3%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 2%;
+    --popover-foreground: 0 0% 100%;
     --primary: 0 0% 100%;
     --primary-foreground: 0 0% 0%;
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 0 0% 70%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 90%;
     --muted: 0 0% 12%;
     --muted-foreground: 0 0% 60%;
-    --accent: 0 0% 50%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 0% 40%;
-    --destructive-foreground: 0 0% 100%;
+    --accent: 0 0% 100%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 0% 100%;
+    --destructive-foreground: 0 0% 0%;
     --border: 0 0% 15%;
     --input: 0 0% 15%;
     --ring: 0 0% 100%;
-    --radius: 0.75rem;
+    --radius: 0rem;
   }
 }
 
@@ -34,12 +34,11 @@
   }
   body {
     @apply bg-background text-foreground font-body antialiased;
-    background-image: radial-gradient(circle at 50% 50%, #0a0a0a 0%, #000000 100%);
     min-height: 100vh;
   }
   html {
     @apply scroll-smooth;
-    scroll-snap-type: y proximity;
+    /* Removed scroll-snap for smoother cinematic movement */
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-headline tracking-tighter;
@@ -47,18 +46,13 @@
 }
 
 .scroll-section {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+  position: relative;
 }
 
 .glass-card {
-  @apply bg-card/30 backdrop-blur-2xl border border-white/5 hover:border-primary/30 transition-all duration-700;
+  @apply bg-card/20 backdrop-blur-3xl border border-white/10 transition-all duration-700;
 }
 
 .glow-text {
-  text-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
-}
-
-.perspective-1000 {
-  perspective: 1000px;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
 }
