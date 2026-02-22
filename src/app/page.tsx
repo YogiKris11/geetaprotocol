@@ -25,6 +25,9 @@ export default function Home() {
         <div className="text-[10px] md:text-xs font-black font-headline uppercase tracking-[0.3em] text-white/60">
           The <span className="text-white">Gita</span> Protocol
         </div>
+        <div className="text-[10px] md:text-xs font-black font-headline uppercase tracking-[0.3em] text-white/60 text-right">
+          Yogesh's <span className="text-white">Essence</span>
+        </div>
       </nav>
 
       <section id="hero" className="relative h-[600vh]">
