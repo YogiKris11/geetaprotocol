@@ -76,25 +76,25 @@ export const DualityScroll: React.FC = () => {
 
   // Luxurious, heavy spring for the overall progression
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 25,
-    damping: 25,
+    stiffness: 20,
+    damping: 30,
     restDelta: 0.0001
   });
 
   return (
-    <section ref={targetRef} className="h-[1000vh] bg-black relative">
+    <section ref={targetRef} className="h-[1200vh] bg-black relative">
       <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
         
         {/* Background Decorative Element - High Contrast Ghost Text */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03] select-none">
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.02] select-none">
           <motion.h2 
             style={{ 
-              scale: useTransform(smoothProgress, [0, 1], [1, 1.5]),
-              rotate: useTransform(smoothProgress, [0, 1], [0, 10])
+              scale: useTransform(smoothProgress, [0, 1], [1, 2]),
+              rotate: useTransform(smoothProgress, [0, 1], [0, -15])
             }}
             className="text-[40vw] font-black uppercase font-headline tracking-tighter"
           >
-            DUAL
+            ACTION
           </motion.h2>
         </div>
 
@@ -105,22 +105,24 @@ export const DualityScroll: React.FC = () => {
           const mid = start + stepSize / 2;
 
           // Opacity: Bell curve reveal
-          const opacity = useTransform(smoothProgress, [start, start + 0.1 * stepSize, mid, end - 0.1 * stepSize, end], [0, 1, 1, 1, 0]);
+          const opacity = useTransform(smoothProgress, [start, start + 0.05 * stepSize, mid, end - 0.05 * stepSize, end], [0, 1, 1, 1, 0]);
           
-          // 3D Cinematic Sliders
-          const isEven = idx % 2 === 0;
+          // Unpredictability: Each panel has slightly different entry angles and depth
+          const entryAngle = idx % 2 === 0 ? 35 : -35;
+          const yOffset = idx % 2 === 0 ? 50 : -50;
           
-          // Position Transforms
-          const leftX = useTransform(smoothProgress, [start, mid, end], [isEven ? "-120%" : "0%", "0%", isEven ? "0%" : "-120%"]);
-          const rightX = useTransform(smoothProgress, [start, mid, end], [isEven ? "120%" : "0%", "0%", isEven ? "0%" : "120%"]);
+          // Position Transforms - Panels meet flush in the middle
+          const leftX = useTransform(smoothProgress, [start, mid, end], ["-100%", "0%", "-100%"]);
+          const rightX = useTransform(smoothProgress, [start, mid, end], ["100%", "0%", "100%"]);
           
           // 3D Rotation Transforms
-          const leftRotateY = useTransform(smoothProgress, [start, mid, end], [isEven ? -45 : 0, 0, isEven ? 0 : 45]);
-          const rightRotateY = useTransform(smoothProgress, [start, mid, end], [isEven ? 45 : 0, 0, isEven ? 0 : -45]);
+          const leftRotateY = useTransform(smoothProgress, [start, mid, end], [entryAngle, 0, -entryAngle]);
+          const rightRotateY = useTransform(smoothProgress, [start, mid, end], [-entryAngle, 0, entryAngle]);
           
           // Scale and Depth
-          const scale = useTransform(smoothProgress, [start, mid, end], [0.8, 1, 0.8]);
-          const z = useTransform(smoothProgress, [start, mid, end], [-500, 0, -500]);
+          const scale = useTransform(smoothProgress, [start, mid, end], [0.9, 1, 0.9]);
+          const z = useTransform(smoothProgress, [start, mid, end], [-800, 0, -800]);
+          const y = useTransform(smoothProgress, [start, mid, end], [yOffset, 0, -yOffset]);
 
           return (
             <motion.div
@@ -128,74 +130,79 @@ export const DualityScroll: React.FC = () => {
               style={{ 
                 opacity,
                 zIndex: 50 - idx,
-                perspective: 2000 
+                perspective: 2500 
               }}
-              className="absolute inset-0 flex flex-col md:flex-row items-center justify-center gap-0 md:gap-12 px-6 md:px-24"
+              className="absolute inset-0 flex flex-col md:flex-row items-center justify-center"
             >
-              {/* Light Box (The Path of Light) */}
+              {/* Light Panel (From Left Corner to Middle) */}
               <motion.div 
                 style={{ 
                   x: leftX, 
+                  y: y,
                   rotateY: leftRotateY,
                   scale,
                   z,
                   transformStyle: 'preserve-3d'
                 }}
-                className="w-full max-w-xl bg-white text-black p-10 md:p-20 shadow-[0_100px_200px_rgba(255,255,255,0.05)] rounded-none flex flex-col justify-between h-[450px] md:h-[650px] relative overflow-hidden group"
+                className="w-full md:w-1/2 bg-white text-black p-12 md:p-24 shadow-2xl flex flex-col justify-center h-1/2 md:h-full relative overflow-hidden group border-r border-black/5"
               >
-                {/* Visual Accent */}
-                <div className="absolute top-0 right-0 p-6 opacity-20 font-mono text-[10px] tracking-widest">GATEWAY_LIGHT_{idx + 1}</div>
+                <div className="absolute top-0 left-0 p-8 opacity-20 font-mono text-[9px] tracking-[0.8em] uppercase">Gateway_0{idx + 1}_Light</div>
                 
-                <div style={{ transform: 'translateZ(100px)' }}>
-                  <h4 className="text-[10px] font-mono uppercase tracking-[0.6em] mb-8 opacity-40">Divine Path</h4>
-                  <h3 className="text-6xl md:text-9xl font-black font-headline uppercase leading-none mb-6 tracking-tighter">
+                <div style={{ transform: 'translateZ(150px)' }} className="relative z-10">
+                  <h4 className="text-[10px] font-mono uppercase tracking-[0.8em] mb-12 opacity-30">Dharmic Mandate</h4>
+                  <h3 className="text-7xl md:text-[10vw] font-black font-headline uppercase leading-[0.85] mb-8 tracking-tighter">
                     {pair.light.title}
                   </h3>
-                </div>
-                
-                <div style={{ transform: 'translateZ(60px)' }} className="space-y-6">
-                  <p className="text-3xl md:text-4xl font-black tracking-tight leading-none">
-                    {pair.light.subtitle}
-                  </p>
-                  <p className="text-sm md:text-xl opacity-70 leading-relaxed font-medium max-w-md">
-                    {pair.light.description}
-                  </p>
+                  <div className="w-24 h-[2px] bg-black/10 mb-12" />
+                  <div className="max-w-md">
+                    <p className="text-3xl md:text-5xl font-black tracking-tighter leading-none mb-6">
+                      {pair.light.subtitle}
+                    </p>
+                    <p className="text-sm md:text-lg opacity-60 leading-relaxed font-medium">
+                      {pair.light.description}
+                    </p>
+                  </div>
                 </div>
 
-                {/* Perspective Interaction Indicator */}
-                <div className="absolute bottom-10 left-10 w-12 h-[1px] bg-black/20" />
+                {/* Perspective Grid Background Overlay */}
+                <div className="absolute inset-0 opacity-[0.03] pointer-events-none" 
+                  style={{ backgroundImage: 'radial-gradient(circle, #000 1px, transparent 1px)', backgroundSize: '30px 30px' }} 
+                />
               </motion.div>
 
-              {/* Dark Box (The Shadow of Outcome) */}
+              {/* Dark Panel (From Right Corner to Middle) */}
               <motion.div 
                 style={{ 
                   x: rightX, 
+                  y: useTransform(smoothProgress, [start, mid, end], [-yOffset, 0, yOffset]),
                   rotateY: rightRotateY,
                   scale,
                   z,
                   transformStyle: 'preserve-3d'
                 }}
-                className="w-full max-w-xl bg-zinc-950 text-white p-10 md:p-20 border border-white/5 shadow-2xl rounded-none flex flex-col justify-between h-[450px] md:h-[650px] relative overflow-hidden group"
+                className="w-full md:w-1/2 bg-black text-white p-12 md:p-24 shadow-2xl flex flex-col justify-center h-1/2 md:h-full relative overflow-hidden group border-l border-white/5"
               >
-                <div className="absolute top-0 left-0 p-6 opacity-20 font-mono text-[10px] tracking-widest">VOID_REALM_{idx + 1}</div>
+                <div className="absolute top-0 right-0 p-8 opacity-20 font-mono text-[9px] tracking-[0.8em] uppercase">Void_0{idx + 1}_Dark</div>
 
-                <div style={{ transform: 'translateZ(100px)' }}>
-                  <h4 className="text-[10px] font-mono uppercase tracking-[0.6em] mb-8 opacity-20 text-white">The Shadow</h4>
-                  <h3 className="text-6xl md:text-9xl font-black font-headline uppercase leading-none mb-6 tracking-tighter">
+                <div style={{ transform: 'translateZ(150px)' }} className="relative z-10">
+                  <h4 className="text-[10px] font-mono uppercase tracking-[0.8em] mb-12 opacity-30 text-white">The Attachment</h4>
+                  <h3 className="text-7xl md:text-[10vw] font-black font-headline uppercase leading-[0.85] mb-8 tracking-tighter text-white">
                     {pair.dark.title}
                   </h3>
-                </div>
-                
-                <div style={{ transform: 'translateZ(60px)' }} className="space-y-6">
-                  <p className="text-3xl md:text-4xl font-black tracking-tight leading-none">
-                    {pair.dark.subtitle}
-                  </p>
-                  <p className="text-sm md:text-xl text-white/40 leading-relaxed font-medium max-w-md">
-                    {pair.dark.description}
-                  </p>
+                  <div className="w-24 h-[2px] bg-white/10 mb-12" />
+                  <div className="max-w-md">
+                    <p className="text-3xl md:text-5xl font-black tracking-tighter leading-none mb-6">
+                      {pair.dark.subtitle}
+                    </p>
+                    <p className="text-sm md:text-lg text-white/40 leading-relaxed font-medium">
+                      {pair.dark.description}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="absolute bottom-10 right-10 w-12 h-[1px] bg-white/20" />
+                <div className="absolute inset-0 opacity-[0.05] pointer-events-none" 
+                  style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)', backgroundSize: '50px 50px' }} 
+                />
               </motion.div>
             </motion.div>
           );
@@ -203,22 +210,22 @@ export const DualityScroll: React.FC = () => {
 
         {/* Persistent High-End Navigation Indicator */}
         <motion.div 
-          style={{ opacity: useTransform(smoothProgress, [0, 0.05, 0.95, 1], [0, 1, 1, 0]) }}
+          style={{ opacity: useTransform(smoothProgress, [0, 0.02, 0.98, 1], [0, 1, 1, 0]) }}
           className="absolute bottom-12 text-center w-full z-[100]"
         >
           <div className="flex flex-col items-center gap-6">
             <span className="text-[10px] md:text-xs font-headline font-bold uppercase tracking-[1em] text-white/40">
               The Crucible of Duality
             </span>
-            <div className="h-[2px] w-48 bg-white/5 relative overflow-hidden">
+            <div className="h-[1px] w-64 bg-white/5 relative overflow-hidden">
                <motion.div 
                  style={{ scaleX: smoothProgress }}
                  className="absolute inset-0 bg-white origin-left"
                />
             </div>
             <div className="flex gap-12 font-mono text-[8px] text-white/20 tracking-widest uppercase">
-               <span>Pillar {Math.min(5, Math.floor(smoothProgress.get() * 5) + 1)}</span>
-               <span>Status: {smoothProgress.get() > 0.9 ? 'Resolved' : 'Navigating'}</span>
+               <span>Pillar 0{Math.min(5, Math.floor(smoothProgress.get() * 5) + 1)}</span>
+               <span>Frequency: {Math.floor(smoothProgress.get() * 100)} Hz</span>
             </div>
           </div>
         </motion.div>
