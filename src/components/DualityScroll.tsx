@@ -80,11 +80,6 @@ export const DualityScroll: React.FC = () => {
     restDelta: 0.0001
   });
 
-  // Shloka Anchor Animations
-  const opacityShloka = useTransform(smoothProgress, [0, 0.05, 0.95, 1], [0, 1, 1, 0]);
-  const yShloka = useTransform(smoothProgress, [0, 0.1], [50, -60]); 
-  const scaleShloka = useTransform(smoothProgress, [0, 0.1], [0.95, 1]);
-
   return (
     <section ref={targetRef} className="h-[1200vh] bg-black relative">
       <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
@@ -110,20 +105,6 @@ export const DualityScroll: React.FC = () => {
             <span className="text-[10px] md:text-xs font-headline font-bold uppercase tracking-[0.6em] text-white">
               The Second Gate: The Crucible of Duality
             </span>
-          </motion.div>
-
-          <motion.div 
-            style={{ 
-              opacity: opacityShloka, 
-              y: yShloka, 
-              scale: scaleShloka,
-            }} 
-            className="text-center w-full px-4 mt-8"
-          >
-            <h2 className="text-xl md:text-3xl lg:text-4xl font-bold font-hindi leading-snug text-white glow-text max-w-5xl mx-auto">
-              कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।<br className="hidden md:block" />
-              मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥
-            </h2>
           </motion.div>
         </div>
 
