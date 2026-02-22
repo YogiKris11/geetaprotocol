@@ -52,7 +52,7 @@ export const AboutMe: React.FC = () => {
             </span>
           </motion.div>
 
-          {/* The Sanskrit Shloka - Bold & Wonderful */}
+          {/* The Sanskrit Shloka - Bold & Magnificent */}
           <motion.div 
             style={{ opacity: opacityShloka, y: yShloka, scale: scaleShloka }} 
             className="text-center w-full px-4"
