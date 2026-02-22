@@ -42,7 +42,7 @@ export const HeroCanvasAnimation: React.FC = () => {
     if (!ctx) return;
 
     const render = (progress: number) => {
-      // Clear with solid black for better performance than transparent clear
+      // Clear with solid black for better performance
       ctx.fillStyle = '#000000';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       
@@ -52,7 +52,6 @@ export const HeroCanvasAnimation: React.FC = () => {
       ctx.strokeStyle = '#FFFFFF';
       ctx.lineWidth = 0.75;
       
-      // Removed expensive shadowBlur for performance
       const baseOpacity = Math.max(0.05, 0.6 - (progress * 0.4));
       ctx.globalAlpha = baseOpacity;
       
@@ -79,7 +78,7 @@ export const HeroCanvasAnimation: React.FC = () => {
         ctx.stroke();
       }
 
-      // 3. Barbs (Individual Strands) - Reduced count for performance
+      // 3. Barbs (Individual Strands)
       const barbCount = 60;
       for (let i = 0; i < barbCount; i++) {
         const yPos = -350 + (i * 12);
@@ -129,7 +128,7 @@ export const HeroCanvasAnimation: React.FC = () => {
     };
   }, [smoothProgress]);
 
-  // Content transitions mapped to the 4 quadrants of the Shloka
+  // Content transitions mapped to the 4 quadrants of the Shloka meaning
   const step1Opacity = useTransform(smoothProgress, [0, 0.15, 0.2], [0, 1, 0]);
   const step2Opacity = useTransform(smoothProgress, [0.25, 0.4, 0.5], [0, 1, 0]);
   const step3Opacity = useTransform(smoothProgress, [0.55, 0.7, 0.8], [0, 1, 0]);
@@ -161,37 +160,37 @@ export const HeroCanvasAnimation: React.FC = () => {
           
           <motion.div style={{ opacity: step1Opacity }} className="text-center absolute">
             <h1 className="text-4xl md:text-7xl font-bold uppercase tracking-tighter mb-4">
-              Karmanye <br /> <span className="text-white">Vadhikaraste</span>
+              Your Right <br /> <span className="text-white">To Action</span>
             </h1>
             <p className="text-xs md:text-sm text-white/40 font-mono uppercase tracking-[0.5em]">
-              The right is to action alone.
+              The foundation of your journey.
             </p>
           </motion.div>
 
           <motion.div style={{ opacity: step2Opacity }} className="text-center absolute">
             <h2 className="text-3xl md:text-6xl font-bold uppercase tracking-tighter mb-4">
-              Ma Phaleshu <br /> <span className="text-white">Kada Chana</span>
+              Never To <br /> <span className="text-white">The Results</span>
             </h2>
             <p className="text-xs md:text-sm text-white/40 font-mono uppercase tracking-[0.5em]">
-              Never to the fruits of effort.
+              Relinquishing the fruit of effort.
             </p>
           </motion.div>
 
           <motion.div style={{ opacity: step3Opacity }} className="text-center absolute">
             <h2 className="text-3xl md:text-6xl font-bold uppercase tracking-tighter mb-4">
-              Ma Karma Phala <br /> <span className="text-white">Hetur Bhur</span>
+              Motive Beyond <br /> <span className="text-white">Reward</span>
             </h2>
             <p className="text-xs md:text-sm text-white/40 font-mono uppercase tracking-[0.5em]">
-              Let not result be the motive.
+              Action driven by duty alone.
             </p>
           </motion.div>
 
           <motion.div style={{ opacity: step4Opacity }} className="text-center absolute">
             <h2 className="text-4xl md:text-8xl font-black uppercase tracking-tighter text-white mb-6">
-              Ma Te Sango <br /> <span className="text-white/20">'Stvakarmani</span>
+              Abandon All <br /> <span className="text-white/20">Apathy</span>
             </h2>
             <p className="text-xs md:text-sm text-white/40 font-mono uppercase tracking-[0.5em] mb-12">
-              Against the attachment to inaction.
+              Rejecting the trap of inaction.
             </p>
             <motion.div 
               animate={{ y: [0, 15, 0] }}
