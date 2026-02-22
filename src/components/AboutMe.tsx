@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useRef } from 'react';
@@ -17,17 +18,19 @@ export const AboutMe: React.FC = () => {
     restDelta: 0.001
   });
 
-  // 1. Shloka Reveal (0% - 30%)
-  const opacityShloka = useTransform(smoothProgress, [0, 0.1, 0.3, 0.4], [0, 1, 1, 0]);
-  const yShloka = useTransform(smoothProgress, [0, 0.15], [50, 0]);
-  const scaleShloka = useTransform(smoothProgress, [0, 0.15], [0.95, 1]);
+  // 1. Shloka Entrance and Persistence (0% - 90%)
+  // It appears early and stays until the very end of the 400vh section
+  const opacityShloka = useTransform(smoothProgress, [0, 0.1, 0.9, 1], [0, 1, 1, 0]);
+  const yShloka = useTransform(smoothProgress, [0, 0.15, 0.35, 0.5], [50, 0, 0, -120]); // Moves up slightly to make room for the box
+  const scaleShloka = useTransform(smoothProgress, [0, 0.15, 0.35, 0.5], [0.95, 1, 1, 0.85]); // Scales slightly to add depth
 
   // 2. Rectangular Box Horizontal Slide (35% - 75%)
-  const boxX = useTransform(smoothProgress, [0.35, 0.55], ["100%", "0%"]);
-  const boxOpacity = useTransform(smoothProgress, [0.35, 0.45, 0.75, 0.85], [0, 1, 1, 0]);
-  const boxScale = useTransform(smoothProgress, [0.4, 0.55], [0.8, 1]);
+  const boxX = useTransform(smoothProgress, [0.35, 0.6], ["100%", "0%"]);
+  const boxOpacity = useTransform(smoothProgress, [0.35, 0.5, 0.9, 1], [0, 1, 1, 0]);
+  const boxScale = useTransform(smoothProgress, [0.4, 0.6], [0.8, 1]);
+  const boxRotation = useTransform(smoothProgress, [0.35, 0.6], [5, 0]); // Subtle 3D rotation on entry
 
-  // 3. Final Quote (80% - 100%)
+  // 3. Final Subtle Quote (80% - 100%)
   const finalQuoteOpacity = useTransform(smoothProgress, [0.85, 0.95], [0, 1]);
   const finalQuoteY = useTransform(smoothProgress, [0.85, 0.95], [20, 0]);
 
@@ -52,10 +55,15 @@ export const AboutMe: React.FC = () => {
             </span>
           </motion.div>
 
-          {/* The Sanskrit Shloka - Bold & Magnificent */}
+          {/* The Sanskrit Shloka - Persistent & Magnificent */}
           <motion.div 
-            style={{ opacity: opacityShloka, y: yShloka, scale: scaleShloka }} 
-            className="text-center w-full px-4"
+            style={{ 
+              opacity: opacityShloka, 
+              y: yShloka, 
+              scale: scaleShloka,
+              zIndex: 20
+            }} 
+            className="text-center w-full px-4 mb-8"
           >
             <h2 className="text-3xl md:text-6xl lg:text-7xl font-bold font-hindi leading-snug text-white glow-text max-w-6xl mx-auto">
               कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।<br className="hidden md:block" />
@@ -69,7 +77,9 @@ export const AboutMe: React.FC = () => {
               opacity: boxOpacity, 
               x: boxX,
               scale: boxScale,
-              perspective: 1200
+              rotateY: boxRotation,
+              perspective: 1200,
+              zIndex: 30
             }}
             className="w-full max-w-4xl bg-white text-black p-10 md:p-16 shadow-[0_40px_100px_rgba(255,255,255,0.15)] relative flex flex-col md:flex-row items-center gap-12"
           >
@@ -97,7 +107,7 @@ export const AboutMe: React.FC = () => {
           {/* Final Subtle Insight */}
           <motion.div 
             style={{ opacity: finalQuoteOpacity, y: finalQuoteY }}
-            className="absolute bottom-20 max-w-3xl text-center"
+            className="absolute bottom-12 max-w-3xl text-center"
           >
             <p className="text-lg md:text-xl font-medium text-white/40 italic leading-relaxed">
               "Find absolute peace in the intense integrity of the present act."
