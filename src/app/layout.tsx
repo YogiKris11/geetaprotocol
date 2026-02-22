@@ -1,10 +1,9 @@
-
 import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Yogesh Krishna | AI Engineer & Full-Stack Developer',
-  description: 'Building intelligent systems, scalable architectures, and AI-powered products.',
+  title: 'Yogesh Krishna | The Path of Disciplined Action',
+  description: 'An engineering exploration of Bhagavad Gita 2.47 — Duty, Excellence, and Detachment.',
 };
 
 export default function RootLayout({

@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useEffect, useRef, useState } from 'react';
@@ -106,7 +105,7 @@ export const HeroCanvasAnimation: React.FC = () => {
               />
             </div>
             <p className="mt-4 text-xs font-mono text-muted-foreground uppercase tracking-widest">
-              Initializing System Assets... {loadProgress}%
+              Synthesizing Philosophical Assets... {loadProgress}%
             </p>
           </div>
         )}
@@ -114,25 +113,25 @@ export const HeroCanvasAnimation: React.FC = () => {
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none px-6">
           <motion.div style={{ opacity: text1Opacity }} className="text-center absolute">
             <h1 className="text-5xl md:text-8xl font-bold uppercase tracking-tighter glow-text mb-4">
-              Designing <br /> <span className="text-white">Intelligent</span> Systems
+              Mastery of <br /> <span className="text-white">Action</span>
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground font-mono">
-              Architecture. Performance. AI.
+              The Path of Bhagavad Gita 2.47
             </p>
           </motion.div>
 
           <motion.div style={{ opacity: text2Opacity }} className="text-center absolute">
             <h2 className="text-4xl md:text-7xl font-bold uppercase tracking-tighter mb-4">
-              Full-Stack. AI. <br /> Architecture.
+              Duty. Execution. <br /> Detachment.
             </h2>
             <p className="text-lg md:text-xl text-muted-foreground font-mono">
-              From structured logic to scalable products.
+              Code is action. The outcome is secondary.
             </p>
           </motion.div>
 
           <motion.div style={{ opacity: text3Opacity }} className="text-center absolute">
             <h2 className="text-5xl md:text-8xl font-bold uppercase tracking-tighter text-white mb-8">
-              Explore My Work
+              Explore the Dharma
             </h2>
             <motion.div 
               animate={{ y: [0, 15, 0] }}

@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useRef } from 'react';
@@ -7,50 +6,50 @@ import { Layers, Terminal, Smartphone, Database, Globe, Palette, Cpu } from 'luc
 
 const skills = [
   {
-    name: 'React & Next.js',
-    description: 'Architecting digital symphonies with server-rendered React, crafting pixel-perfect UIs that are as performant as they are beautiful.',
+    name: 'Intentful React',
+    description: 'Building interfaces with the intent of clarity. Every component is a step in the dharma of user experience, crafted for performance over vanity.',
     proficiency: 92,
     icon: <Globe className="w-8 h-8" />,
     tech: ['Server Components', 'App Router', 'Vercel']
   },
   {
-    name: 'TypeScript',
-    description: 'Weaving a web of type-safe code, ensuring applications are robust, scalable, and a pleasure to maintain.',
+    name: 'Disciplined TypeScript',
+    description: 'Type-safety as a form of intellectual discipline. Ensuring the structure of reality is captured in the structure of the code.',
     proficiency: 87,
     icon: <Terminal className="w-8 h-8" />,
     tech: ['Advanced Types', 'Generics', 'Utility Types']
   },
   {
-    name: 'Flutter',
-    description: 'Building beautiful, natively compiled applications for mobile, web, and desktop from a single codebase.',
+    name: 'Natively Actionable',
+    description: 'Creating cross-platform fluid movements. Whether Mobile or Web, the action remains consistent, regardless of the deployment fruit.',
     proficiency: 90,
     icon: <Smartphone className="w-8 h-8" />,
-    tech: ['Dart', 'Riverpod', 'Custom Paintings']
+    tech: ['Flutter', 'Dart', 'Riverpod']
   },
   {
-    name: 'Node.js',
-    description: 'Powering the server-side with elegant, non-blocking APIs that handle data with speed and efficiency.',
+    name: 'Stable Node.js',
+    description: 'The foundation of the server-side. Building non-blocking architectures that handle requests with the equanimity of a centered mind.',
     proficiency: 82,
     icon: <Cpu className="w-8 h-8" />,
     tech: ['Express', 'Auth.js', 'WebSockets']
   },
   {
-    name: 'Databases',
-    description: 'Orchestrating complex data ecosystems, from structured relational schemas to flexible NoSQL documents.',
+    name: 'Persistent Truths',
+    description: 'Managing data ecosystems that persist through changes. Orchestrating the flow of information with structural integrity.',
     proficiency: 77,
     icon: <Database className="w-8 h-8" />,
     tech: ['Firestore', 'PostgreSQL', 'Redis']
   },
   {
-    name: 'Cloud Infra',
-    description: 'Deploying ideas into the ether. Leveraging modern cloud infrastructure to deliver seamless, globally-scaled experiences.',
+    name: 'Cloud Infrastructure',
+    description: 'Scaling systems into the ether. Utilizing the cloud as a canvas for duty-driven deployments and global impact.',
     proficiency: 85,
     icon: <Layers className="w-8 h-8" />,
     tech: ['Firebase', 'Docker', 'CI/CD Pipelines']
   },
   {
-    name: 'UI/UX Design',
-    description: 'Translating human emotion into digital form, creating intuitive and unforgettable user journeys from concept to prototype.',
+    name: 'Intuitive Design',
+    description: 'Translating human emotion into digital discipline. Creating user journeys that are both elegant and ego-less.',
     proficiency: 89,
     icon: <Palette className="w-8 h-8" />,
     tech: ['Figma', 'Framer Motion', 'Shadcn UI']
@@ -64,7 +63,6 @@ export const SkillsArsenal: React.FC = () => {
     offset: ["start start", "end end"]
   });
 
-  // Precision docked at -410% for 7 skills to ensure the last one docks perfectly at 100% scroll on a 14-inch display.
   const xTranslate = useTransform(scrollYProgress, [0, 1], ["0%", "-410%"]);
   const smoothX = useSpring(xTranslate, { stiffness: 50, damping: 25, restDelta: 0.001 });
 
@@ -79,12 +77,12 @@ export const SkillsArsenal: React.FC = () => {
             transition={{ duration: 1 }}
           >
             <h2 className="text-lg md:text-xl font-bold uppercase leading-none tracking-tighter font-headline text-white/90">
-              Technical <br /> <span className="text-accent">Arsenal</span>
+              Technical <br /> <span className="text-accent">Sadhana</span>
             </h2>
           </motion.div>
           
           <div className="hidden md:block text-right mb-4">
-            <p className="text-muted-foreground font-mono text-[10px] uppercase tracking-[0.5em] mb-2">Capabilities Registry</p>
+            <p className="text-muted-foreground font-mono text-[10px] uppercase tracking-[0.5em] mb-2">Capabilities of Work</p>
             <div className="flex gap-2 justify-end">
               <motion.div 
                 className="h-[1px] bg-accent" 
@@ -134,7 +132,7 @@ export const SkillsArsenal: React.FC = () => {
 
                 <div className="mt-auto">
                   <div className="flex justify-between items-end mb-4">
-                    <span className="text-[10px] font-mono text-white/30 uppercase tracking-[0.3em]">Efficiency Rating</span>
+                    <span className="text-[10px] font-mono text-white/30 uppercase tracking-[0.3em]">Execution Rating</span>
                     <span className="text-2xl font-black font-headline text-accent">{skill.proficiency}%</span>
                   </div>
                   <div className="h-[2px] w-full bg-white/5 rounded-full overflow-hidden">
@@ -156,7 +154,7 @@ export const SkillsArsenal: React.FC = () => {
             style={{ x: useTransform(scrollYProgress, [0, 1], ["-20%", "20%"]) }}
             className="text-[10vw] font-black text-white font-headline whitespace-nowrap leading-none block"
           >
-            CORE_ARCHITECTURE_LOGIC
+            KARMANYEVADHIKARASTE
           </motion.span>
         </div>
       </div>

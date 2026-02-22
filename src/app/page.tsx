@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useRef } from 'react';
@@ -19,7 +18,6 @@ export default function Home() {
     offset: ["start start", "end end"]
   });
 
-  // Precision docked at -265% for 5 projects to ensure the last one stays on screen at 100% scroll.
   const xTranslate = useTransform(scrollYProgress, [0, 1], ["0%", "-265%"]);
   const smoothX = useSpring(xTranslate, { stiffness: 50, damping: 25, restDelta: 0.001 });
   
@@ -33,8 +31,8 @@ export default function Home() {
       />
 
       <nav className="fixed top-0 left-0 w-full z-[100] p-8 flex justify-between items-center mix-blend-difference">
-        <div className="text-xs md:text-sm font-black font-headline uppercase tracking-tighter text-white/50">
-          Yogesh's <span className="text-primary/50">Essence</span>
+        <div className="text-[10px] md:text-xs font-black font-headline uppercase tracking-tighter text-white/40">
+          The <span className="text-primary/40">Gita</span> Protocol
         </div>
       </nav>
 
@@ -60,12 +58,12 @@ export default function Home() {
               transition={{ duration: 1 }}
             >
               <h2 className="text-lg md:text-xl font-bold uppercase leading-none tracking-tighter font-headline text-white/90">
-                Things I've <br /> <span className="text-primary">Built</span>
+                Manifestations of <br /> <span className="text-primary">Duty</span>
               </h2>
             </motion.div>
             
             <div className="hidden md:block text-right mb-4">
-              <p className="text-muted-foreground font-mono text-[10px] uppercase tracking-[0.5em] mb-2">Systems Deployment</p>
+              <p className="text-muted-foreground font-mono text-[10px] uppercase tracking-[0.5em] mb-2">Cycle of Action</p>
               <div className="flex gap-2 justify-end">
                 <motion.div 
                   className="h-[1px] bg-primary" 
@@ -89,7 +87,7 @@ export default function Home() {
               style={{ x: useTransform(scrollYProgress, [0, 1], ["20%", "-40%"]) }}
               className="text-[15vw] font-black text-white/[0.01] font-headline whitespace-nowrap leading-none block"
             >
-              ENGINEERING INTELLIGENCE
+              KARMANYE VADHIKARASTE
             </motion.span>
           </div>
         </div>

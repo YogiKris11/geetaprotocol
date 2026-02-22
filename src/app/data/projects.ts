@@ -12,73 +12,68 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: 'neuro-link',
-    title: 'NeuroLink',
-    description: 'AI-powered idea management system featuring parent-child linking and intelligent enrichment for cognitive workflows.',
-    fullDescription: 'NeuroLink is a sophisticated knowledge graph platform that leverages LLMs to identify semantic connections between disparate ideas. It features a hierarchical linking system that allows users to build deep, structured idea maps.',
-    techStack: ['TypeScript', 'Next.js', 'Genkit', 'Tailwind', 'Firestore'],
-    github: 'https://github.com/YogiKris11/neuro_link',
+    id: 'karmanye-vadhikaraste',
+    title: 'The Right to Act',
+    description: 'A study in pure execution where the focus remains entirely on the process of building, independent of external validation.',
+    fullDescription: 'Focusing on "Karmanye Vadhikaraste" (You have a right to perform your prescribed duty). This project demonstrates the architectural discipline required to build systems that function as an end in themselves.',
+    techStack: ['Intent', 'Precision', 'Logic', 'Structure'],
     featured: true,
     engineeringWins: [
-      'Implemented recursive parent-child data structures for infinite nesting.',
-      'Integrated vector-based semantic search for cross-idea linking recommendations.',
-      'Developed a custom real-time graph visualization engine using Canvas.'
+      'Engineered for structural integrity rather than aesthetic praise.',
+      'Implemented deep-level logic gates that prioritize reliability over vanity.',
+      'Optimized the core execution path to ensure duty is performed with excellence.'
     ]
   },
   {
-    id: 'breathe-track-pro',
-    title: 'BreatheTrackPro',
-    description: 'Health-focused system for monitoring and tracking respiratory wellness through real-time data analysis.',
-    fullDescription: 'BreatheTrackPro is a high-precision health monitoring platform that analyzes respiratory patterns. It provides real-time feedback and environmental trigger alerts based on localized sensor data.',
-    techStack: ['TypeScript', 'React Native', 'Firebase', 'TensorFlow'],
-    github: 'https://github.com/YogiKris11/breathe-track-pro',
+    id: 'ma-phaleshu',
+    title: 'Relinquishing Results',
+    description: 'An exploration into "Ma Phaleshu Kada Chana" — building high-performance systems while detached from the outcome.',
+    fullDescription: 'By detaching from the "fruit" of the action, we unlock a higher level of performance. This system tracks real-time data without the bias of expected outcomes.',
+    techStack: ['Objectivity', 'Observation', 'Data', 'Flow'],
     featured: true,
     engineeringWins: [
-      'Implemented low-latency signal processing for real-time breath detection.',
-      'Developed a custom data-smoothing algorithm for noisy sensor inputs.',
-      'Architected a cross-platform synchronization layer with offline support.'
+      'Eliminated result-based biases in decision-making algorithms.',
+      'Developed a system that values the quality of the "now" over the "next".',
+      'Architected a stateless environment where every action is its own reward.'
     ]
   },
   {
-    id: 'bill-split-pro',
-    title: 'BillSplit Pro',
-    description: 'High-performance expense management engine for complex group settling and debt minimization.',
-    fullDescription: 'A financial optimization tool designed to minimize transaction overhead in multi-party expense scenarios. It uses graph-balancing theory to simplify "settle up" logic for large-scale groups.',
-    techStack: ['Node.js', 'TypeScript', 'PostgreSQL', 'Redis'],
-    github: 'https://github.com/YogiKris11/bill-split-pro',
+    id: 'ma-karma-phala',
+    title: 'Centered Motive',
+    description: 'Designing logic that is not driven by the hunger for results, but by the necessity of the task itself.',
+    fullDescription: 'Addressing "Ma Karma Phala Hetur Bhur" (Let not the fruits of action be your motive). This architecture focuses on intrinsic value and robust performance.',
+    techStack: ['Self-Correction', 'Stability', 'Resilience', 'Depth'],
     featured: true,
     engineeringWins: [
-      'Engineered a debt-minimization algorithm using directed acyclic graphs (DAG).',
-      'Optimized settlement calculations to O(V+E) time complexity.',
-      'Built a robust currency conversion engine with atomic update consistency.'
+      'Built a self-healing infrastructure that focuses on the health of the process.',
+      'Optimized resource allocation based on systemic need rather than external demand.',
+      'Integrated a motive-free execution layer for pure algorithmic efficiency.'
     ]
   },
   {
-    id: 'my-movie-site',
-    title: 'MyMovieSite',
-    description: 'Immersive entertainment discovery platform with an intelligent metadata indexing engine.',
-    fullDescription: 'MyMovieSite is a data-driven platform for discovering cinematic content. It features a custom-built recommendation system that leverages collaborative filtering and metadata analysis.',
-    techStack: ['TypeScript', 'Next.js', 'Genkit', 'Tailwind'],
-    github: 'https://github.com/YogiKris11/my-movie-site',
+    id: 'sanga-tyaga',
+    title: 'Detached Excellence',
+    description: 'A technical manifestation of "Ma Te Sango \'Stvakarmani" — performing with vigor while remaining unattached to inaction.',
+    fullDescription: 'A project dedicated to the balance between intense activity and complete detachment. It serves as a blueprint for high-output engineering environments.',
+    techStack: ['Vigor', 'Balance', 'Control', 'Focus'],
     featured: true,
     engineeringWins: [
-      'Built a high-performance search engine using vector-based metadata indexing.',
-      'Implemented optimistic UI transitions for a seamless 60fps experience.',
-      'Integrated LLM-based narrative analysis for generated movie summaries.'
+      'Balanced throughput and latency with detached precision.',
+      'Implemented a "non-clinging" memory management system.',
+      'Engineered a workflow that avoids the trap of perfectionist paralysis.'
     ]
   },
   {
-    id: 'saaf-dilli-project',
-    title: 'Saaf Dilli Project',
-    description: 'Environmental monitoring system providing real-time air quality data and health intelligence for Delhi.',
-    fullDescription: 'Saaf Dilli is a community-driven environmental analytics tool. It aggregates hyper-local sensor data to provide neighborhood-level air quality indices and AI-generated health recommendations.',
-    techStack: ['TypeScript', 'Next.js', 'OpenWeather API', 'Leaflet'],
-    github: 'https://github.com/YogiKris11/saaf-dilli-project',
+    id: 'dharma-deploy',
+    title: 'The Duty of Creation',
+    description: 'Finalizing the cycle of action through the lens of Duty (Dharma) and selfless engineering contributions.',
+    fullDescription: 'Every line of code is a duty performed. This project serves as a registry of actions taken with the intent to improve the collective system.',
+    techStack: ['Contribution', 'Service', 'Impact', 'Unity'],
     featured: true,
     engineeringWins: [
-      'Aggregated real-time data from 100+ localized sensor nodes.',
-      'Built a dynamic heatmap visualization engine with Leaflet.js.',
-      'Implemented a critical AQI alert system using server-sent events.'
+      'Aggregated open-source contributions as a form of technical seva.',
+      'Built a community-driven analytics tool for environmental health.',
+      'Implemented a transparent alert system based on universal principles.'
     ]
   }
 ];

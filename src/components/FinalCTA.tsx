@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useRef } from 'react';
@@ -31,7 +30,6 @@ export const FinalCTA: React.FC = () => {
 
   return (
     <section ref={containerRef} className="py-24 md:py-32 px-6 relative overflow-hidden bg-bg-primary">
-      {/* Dynamic background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[150px] pointer-events-none" />
       
       <div className="max-w-5xl mx-auto text-center relative z-10">
@@ -42,8 +40,12 @@ export const FinalCTA: React.FC = () => {
           transition={{ duration: 1, ease: "easeOut" }}
         >
           <h2 className="text-5xl md:text-8xl font-black uppercase tracking-tighter mb-16 leading-none font-headline">
-            Let’s Build <br /> <span className="text-primary">Intelligent</span> Systems.
+            Perform Your <br /> <span className="text-primary">Dharma</span>.
           </h2>
+
+          <p className="max-w-2xl mx-auto text-muted-foreground text-sm md:text-lg mb-16 leading-relaxed italic">
+            "Your right is to action alone; never to its fruits at any time. Never should the fruits of actions be your motive; never let there be attachment to inaction in you." — Gita 2.47
+          </p>
           
           <div className="flex flex-wrap justify-center gap-8 md:gap-16 mb-12">
             {socialLinks.map((link, idx) => (
@@ -74,14 +76,14 @@ export const FinalCTA: React.FC = () => {
       <div className="mt-24 border-t border-border-subtle pt-12 flex flex-col md:flex-row justify-between items-center gap-8 max-w-7xl mx-auto text-muted-foreground text-[10px] font-mono uppercase tracking-widest">
         <div className="flex items-center gap-4">
           <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-          <p>© 2026 Yogesh Krishna • Systems Architect</p>
+          <p>© 2026 Yogesh Krishna • Master of Action</p>
         </div>
         <div className="flex gap-4 items-center">
-          <span>LATENCY: 14MS</span>
+          <span>EQUANIMITY: 100%</span>
           <span className="opacity-30">|</span>
-          <span>UPTIME: 99.9%</span>
+          <span>ATTACHMENT: 0.0%</span>
           <span className="opacity-30">|</span>
-          <span className="text-primary font-bold">READY_TO_DEPLOY</span>
+          <span className="text-primary font-bold">STEADFAST_ACTION</span>
         </div>
       </div>
     </section>
