@@ -74,18 +74,22 @@ export const DualityScroll: React.FC = () => {
     offset: ["start start", "end end"]
   });
 
-  // Luxurious, heavy spring for the overall progression
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 20,
     damping: 30,
     restDelta: 0.0001
   });
 
+  // Shloka Anchor Animations
+  const opacityShloka = useTransform(smoothProgress, [0, 0.05, 0.95, 1], [0, 1, 1, 0]);
+  const yShloka = useTransform(smoothProgress, [0, 0.1], [50, -60]); 
+  const scaleShloka = useTransform(smoothProgress, [0, 0.1], [0.95, 1]);
+
   return (
     <section ref={targetRef} className="h-[1200vh] bg-black relative">
       <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
         
-        {/* Background Decorative Element - High Contrast Ghost Text */}
+        {/* Background Decorative Element */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.02] select-none">
           <motion.h2 
             style={{ 
@@ -98,28 +102,47 @@ export const DualityScroll: React.FC = () => {
           </motion.h2>
         </div>
 
+        {/* Section Heading System */}
+        <div className="absolute inset-0 flex flex-col items-center justify-start z-[100] pointer-events-none pt-12">
+          <motion.div 
+            style={{ opacity: useTransform(smoothProgress, [0, 0.05], [0, 0.4]) }} 
+          >
+            <span className="text-[10px] md:text-xs font-headline font-bold uppercase tracking-[0.6em] text-white">
+              The Second Gate: The Crucible of Duality
+            </span>
+          </motion.div>
+
+          <motion.div 
+            style={{ 
+              opacity: opacityShloka, 
+              y: yShloka, 
+              scale: scaleShloka,
+            }} 
+            className="text-center w-full px-4 mt-8"
+          >
+            <h2 className="text-xl md:text-3xl lg:text-4xl font-bold font-hindi leading-snug text-white glow-text max-w-5xl mx-auto">
+              कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।<br className="hidden md:block" />
+              मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥
+            </h2>
+          </motion.div>
+        </div>
+
         {dualities.map((pair, idx) => {
           const stepSize = 1 / dualities.length;
           const start = idx * stepSize;
           const end = (idx + 1) * stepSize;
           const mid = start + stepSize / 2;
 
-          // Opacity: Bell curve reveal
           const opacity = useTransform(smoothProgress, [start, start + 0.05 * stepSize, mid, end - 0.05 * stepSize, end], [0, 1, 1, 1, 0]);
-          
-          // Unpredictability: Each panel has slightly different entry angles and depth
           const entryAngle = idx % 2 === 0 ? 35 : -35;
-          const yOffset = idx % 2 === 0 ? 50 : -50;
+          const yOffset = idx % 2 === 0 ? 80 : -80;
           
-          // Position Transforms - Panels meet flush in the middle
           const leftX = useTransform(smoothProgress, [start, mid, end], ["-100%", "0%", "-100%"]);
           const rightX = useTransform(smoothProgress, [start, mid, end], ["100%", "0%", "100%"]);
           
-          // 3D Rotation Transforms
           const leftRotateY = useTransform(smoothProgress, [start, mid, end], [entryAngle, 0, -entryAngle]);
           const rightRotateY = useTransform(smoothProgress, [start, mid, end], [-entryAngle, 0, entryAngle]);
           
-          // Scale and Depth
           const scale = useTransform(smoothProgress, [start, mid, end], [0.9, 1, 0.9]);
           const z = useTransform(smoothProgress, [start, mid, end], [-800, 0, -800]);
           const y = useTransform(smoothProgress, [start, mid, end], [yOffset, 0, -yOffset]);
@@ -132,9 +155,8 @@ export const DualityScroll: React.FC = () => {
                 zIndex: 50 - idx,
                 perspective: 2500 
               }}
-              className="absolute inset-0 flex flex-col md:flex-row items-center justify-center"
+              className="absolute inset-0 flex flex-col md:flex-row items-center justify-center pt-24"
             >
-              {/* Light Panel (From Left Corner to Middle) */}
               <motion.div 
                 style={{ 
                   x: leftX, 
@@ -164,13 +186,11 @@ export const DualityScroll: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Perspective Grid Background Overlay */}
                 <div className="absolute inset-0 opacity-[0.03] pointer-events-none" 
                   style={{ backgroundImage: 'radial-gradient(circle, #000 1px, transparent 1px)', backgroundSize: '30px 30px' }} 
                 />
               </motion.div>
 
-              {/* Dark Panel (From Right Corner to Middle) */}
               <motion.div 
                 style={{ 
                   x: rightX, 
@@ -208,15 +228,12 @@ export const DualityScroll: React.FC = () => {
           );
         })}
 
-        {/* Persistent High-End Navigation Indicator */}
+        {/* Persistent Indicator */}
         <motion.div 
           style={{ opacity: useTransform(smoothProgress, [0, 0.02, 0.98, 1], [0, 1, 1, 0]) }}
           className="absolute bottom-12 text-center w-full z-[100]"
         >
           <div className="flex flex-col items-center gap-6">
-            <span className="text-[10px] md:text-xs font-headline font-bold uppercase tracking-[1em] text-white/40">
-              The Crucible of Duality
-            </span>
             <div className="h-[1px] w-64 bg-white/5 relative overflow-hidden">
                <motion.div 
                  style={{ scaleX: smoothProgress }}

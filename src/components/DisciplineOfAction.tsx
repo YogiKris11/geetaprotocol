@@ -44,12 +44,13 @@ export const DisciplineOfAction: React.FC = () => {
     restDelta: 0.0001
   });
 
-  // Progress line height
-  const lineHeight = useTransform(smoothProgress, [0, 1], ["0%", "100%"]);
+  // Shloka Anchor Animations
+  const opacityShloka = useTransform(smoothProgress, [0, 0.05, 0.95, 1], [0, 1, 1, 0]);
+  const yShloka = useTransform(smoothProgress, [0, 0.1], [50, -60]); 
+  const scaleShloka = useTransform(smoothProgress, [0, 0.1], [0.95, 1]);
 
   return (
     <section ref={containerRef} className="relative h-[800vh] bg-black">
-      {/* Sticky Background UI */}
       <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
         
         {/* Kinetic Background Text */}
@@ -68,20 +69,35 @@ export const DisciplineOfAction: React.FC = () => {
         {/* Vertical Progress Line */}
         <div className="absolute left-8 md:left-24 top-0 bottom-0 w-[1px] bg-white/5 z-20">
           <motion.div 
-            style={{ height: lineHeight }} 
+            style={{ height: useTransform(smoothProgress, [0, 1], ["0%", "100%"]) }} 
             className="w-full bg-white origin-top shadow-[0_0_15px_rgba(255,255,255,0.5)]" 
           />
         </div>
 
-        {/* Section Title - Fixed */}
-        <motion.div 
-          style={{ opacity: useTransform(smoothProgress, [0, 0.05, 0.95, 1], [0, 1, 1, 0]) }}
-          className="absolute top-12 left-16 md:left-32 z-30"
-        >
-          <h2 className="text-[10px] md:text-xs font-headline font-bold uppercase tracking-[1em] text-white/40">
-            Chapter III: The Discipline of Action
-          </h2>
-        </motion.div>
+        {/* Section Heading System */}
+        <div className="absolute inset-0 flex flex-col items-center justify-start z-[100] pointer-events-none pt-12">
+          <motion.div 
+            style={{ opacity: useTransform(smoothProgress, [0, 0.05], [0, 0.4]) }} 
+          >
+            <span className="text-[10px] md:text-xs font-headline font-bold uppercase tracking-[0.6em] text-white">
+              The Third Gate: The Discipline of Action
+            </span>
+          </motion.div>
+
+          <motion.div 
+            style={{ 
+              opacity: opacityShloka, 
+              y: yShloka, 
+              scale: scaleShloka,
+            }} 
+            className="text-center w-full px-4 mt-8"
+          >
+            <h2 className="text-xl md:text-3xl lg:text-4xl font-bold font-hindi leading-snug text-white glow-text max-w-5xl mx-auto">
+              कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।<br className="hidden md:block" />
+              मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥
+            </h2>
+          </motion.div>
+        </div>
 
         {/* Kinetic Beats */}
         {disciplineBeats.map((beat, idx) => {
@@ -90,9 +106,8 @@ export const DisciplineOfAction: React.FC = () => {
           const mid = start + step / 2;
           const end = (idx + 1) * step;
 
-          // Opacity and Transform for text
           const opacity = useTransform(smoothProgress, [start, mid, end], [0, 1, 0]);
-          const y = useTransform(smoothProgress, [start, mid, end], [100, 0, -100]);
+          const y = useTransform(smoothProgress, [start, mid, end], [150, 0, -150]);
           const skew = useTransform(smoothProgress, [start, mid, end], [10, 0, -10]);
           const scale = useTransform(smoothProgress, [start, mid, end], [0.8, 1, 1.2]);
 
@@ -124,7 +139,6 @@ export const DisciplineOfAction: React.FC = () => {
                 </p>
               </div>
 
-              {/* Fractional Indicator */}
               <div className="absolute bottom-12 right-12 md:right-24 font-mono text-[10px] text-white/20 tracking-[0.5em]">
                 NODE_0{idx + 1} / STABILITY_CHECKED
               </div>

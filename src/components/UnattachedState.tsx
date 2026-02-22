@@ -62,10 +62,10 @@ export const UnattachedState: React.FC = () => {
     restDelta: 0.0001
   });
 
-  // Background kinetic effects
-  const bgScale = useTransform(smoothProgress, [0, 1], [1, 2.5]);
-  const bgOpacity = useTransform(smoothProgress, [0, 0.5, 1], [0.02, 0.05, 0.02]);
-  const bgRotate = useTransform(smoothProgress, [0, 1], [0, -25]);
+  // Shloka Anchor Animations
+  const opacityShloka = useTransform(smoothProgress, [0, 0.05, 0.95, 1], [0, 1, 1, 0]);
+  const yShloka = useTransform(smoothProgress, [0, 0.1], [50, -60]); 
+  const scaleShloka = useTransform(smoothProgress, [0, 0.1], [0.95, 1]);
 
   return (
     <section ref={containerRef} className="relative h-[1200vh] bg-black">
@@ -75,9 +75,9 @@ export const UnattachedState: React.FC = () => {
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
           <motion.h2 
             style={{ 
-              scale: bgScale,
-              rotate: bgRotate,
-              opacity: bgOpacity
+              scale: useTransform(smoothProgress, [0, 1], [1, 2.5]),
+              rotate: useTransform(smoothProgress, [0, 1], [0, -25]),
+              opacity: useTransform(smoothProgress, [0, 0.5, 1], [0.02, 0.05, 0.02])
             }}
             className="text-[35vw] font-black uppercase font-headline leading-none text-white whitespace-nowrap"
           >
@@ -93,15 +93,30 @@ export const UnattachedState: React.FC = () => {
           }} 
         />
 
-        {/* Section Title - Fixed Top */}
-        <motion.div 
-          style={{ opacity: useTransform(smoothProgress, [0, 0.05, 0.95, 1], [0, 1, 1, 0]) }}
-          className="absolute top-12 left-0 w-full text-center z-50"
-        >
-          <h2 className="text-[10px] md:text-xs font-headline font-bold uppercase tracking-[1.2em] text-white/40">
-            Chapter IV: The Unattached State
-          </h2>
-        </motion.div>
+        {/* Section Heading System */}
+        <div className="absolute inset-0 flex flex-col items-center justify-start z-[100] pointer-events-none pt-12">
+          <motion.div 
+            style={{ opacity: useTransform(smoothProgress, [0, 0.05], [0, 0.4]) }} 
+          >
+            <span className="text-[10px] md:text-xs font-headline font-bold uppercase tracking-[0.6em] text-white">
+              The Fourth Gate: The Unattached State
+            </span>
+          </motion.div>
+
+          <motion.div 
+            style={{ 
+              opacity: opacityShloka, 
+              y: yShloka, 
+              scale: scaleShloka,
+            }} 
+            className="text-center w-full px-4 mt-8"
+          >
+            <h2 className="text-xl md:text-3xl lg:text-4xl font-bold font-hindi leading-snug text-white glow-text max-w-5xl mx-auto">
+              कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।<br className="hidden md:block" />
+              मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥
+            </h2>
+          </motion.div>
+        </div>
 
         {/* Narrative Nodes */}
         {unattachedBeats.map((beat, idx) => {
@@ -110,7 +125,6 @@ export const UnattachedState: React.FC = () => {
           const mid = start + step / 2;
           const end = (idx + 1) * step;
 
-          // Advanced Transitions
           const opacity = useTransform(smoothProgress, [start, mid, end], [0, 1, 0]);
           const scale = useTransform(smoothProgress, [start, mid, end], [0.7, 1, 1.3]);
           const y = useTransform(smoothProgress, [start, mid, end], [150, 0, -150]);
@@ -130,7 +144,7 @@ export const UnattachedState: React.FC = () => {
                 transformStyle: 'preserve-3d',
                 pointerEvents: 'none'
               }}
-              className={`absolute inset-0 flex flex-col justify-center px-12 md:px-[10vw] ${
+              className={`absolute inset-0 flex flex-col justify-center px-12 md:px-[10vw] pt-24 ${
                 beat.alignment === 'right' ? 'items-end text-right' : 
                 beat.alignment === 'left' ? 'items-start text-left' : 
                 'items-center text-center'
@@ -156,7 +170,6 @@ export const UnattachedState: React.FC = () => {
                 </div>
               </div>
 
-              {/* Fractional Status Indicator */}
               <div className="absolute bottom-24 font-mono text-[8px] md:text-[10px] text-white/10 tracking-[0.8em] uppercase">
                 DETACHMENT_NODE_0{idx + 1} // STATUS: STABILIZING
               </div>
@@ -164,7 +177,7 @@ export const UnattachedState: React.FC = () => {
           );
         })}
 
-        {/* Progress Line - Vertical Right */}
+        {/* Progress Line */}
         <div className="absolute right-12 top-1/4 bottom-1/4 w-[1px] bg-white/5 hidden md:block">
            <motion.div 
              style={{ 
