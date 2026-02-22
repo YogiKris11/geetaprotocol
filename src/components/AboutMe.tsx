@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 
 export const AboutMe: React.FC = () => {
   const targetRef = useRef<HTMLDivElement>(null);
@@ -10,77 +10,102 @@ export const AboutMe: React.FC = () => {
     offset: ["start start", "end end"],
   });
 
-  const opacity1 = useTransform(scrollYProgress, [0, 0.15], [0, 1]);
-  const y1 = useTransform(scrollYProgress, [0, 0.15], [50, 0]);
+  // Smooth out the progress for luxurious feeling
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 40,
+    damping: 20,
+    restDelta: 0.001
+  });
 
-  const opacity2 = useTransform(scrollYProgress, [0.25, 0.4], [0, 1]);
-  const y2 = useTransform(scrollYProgress, [0.25, 0.4], [50, 0]);
+  // Animations for different elements
+  const opacityShloka = useTransform(smoothProgress, [0, 0.2], [0, 1]);
+  const yShloka = useTransform(smoothProgress, [0, 0.2], [40, 0]);
 
-  const opacity3 = useTransform(scrollYProgress, [0.45, 0.6], [0, 1]);
-  const y3 = useTransform(scrollYProgress, [0.45, 0.6], [50, 0]);
+  const boxScale = useTransform(smoothProgress, [0.25, 0.45], [0.8, 1]);
+  const boxRotate = useTransform(smoothProgress, [0.25, 0.45], [5, 0]);
+  const boxOpacity = useTransform(smoothProgress, [0.2, 0.35], [0, 1]);
 
-  const opacity4 = useTransform(scrollYProgress, [0.7, 0.85], [0, 1]);
-  const y4 = useTransform(scrollYProgress, [0.7, 0.85], [50, 0]);
+  const textRevealOpacity = useTransform(smoothProgress, [0.5, 0.65], [0, 1]);
+  const textRevealY = useTransform(smoothProgress, [0.5, 0.65], [20, 0]);
 
-  const scaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const finalQuoteOpacity = useTransform(smoothProgress, [0.75, 0.9], [0, 1]);
 
   return (
-    <div ref={targetRef} className="h-[250vh] w-full relative">
-      <div className="sticky top-0 h-screen flex flex-col items-center justify-center overflow-hidden px-6 md:px-24 bg-background">
+    <div ref={targetRef} className="h-[300vh] w-full relative">
+      <div className="sticky top-0 h-screen flex flex-col items-center justify-center overflow-hidden px-6 md:px-24 bg-black">
         
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.01] select-none">
-          <h2 className="text-[20vw] font-black uppercase leading-none font-headline text-white">DHARMA</h2>
+        {/* Abstract Background Text */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.02] select-none">
+          <h2 className="text-[25vw] font-black uppercase leading-none font-headline text-white">DUTY</h2>
         </div>
 
-        <div className="absolute left-8 top-1/2 -translate-y-1/2 h-64 w-[2px] bg-white/5 hidden xl:block">
+        <div className="max-w-7xl w-full text-center relative z-10 flex flex-col items-center">
+          
+          {/* Section ID */}
           <motion.div 
-            style={{ scaleY, originY: 0 }} 
-            className="w-full h-full bg-primary"
-          />
-        </div>
-
-        <div className="max-w-6xl w-full text-left relative z-10">
-          <motion.div style={{ opacity: opacity1, y: y1 }} className="mb-8">
-            <span className="text-[10px] md:text-sm font-headline font-bold uppercase tracking-[0.4em] text-white/50">
-              The Protocol of Duty
+            style={{ opacity: opacityShloka }} 
+            className="mb-12"
+          >
+            <span className="text-[10px] md:text-xs font-headline font-bold uppercase tracking-[0.6em] text-white/40">
+              The First Gate: Intent
             </span>
           </motion.div>
 
-          <motion.div style={{ opacity: opacity1, y: y1 }} className="mb-16">
-            <h2 className="text-4xl md:text-6xl font-bold font-hindi leading-tight text-white mb-8 glow-text">
+          {/* The Sanskrit Shloka - Bold & Wonderful */}
+          <motion.div 
+            style={{ opacity: opacityShloka, y: yShloka }} 
+            className="mb-20 max-w-5xl"
+          >
+            <h2 className="text-4xl md:text-7xl font-bold font-hindi leading-tight text-white mb-8 glow-text">
               कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।<br />
               मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥
             </h2>
-            <p className="text-xl md:text-2xl font-medium tracking-tight font-headline leading-[1.2] text-white/80">
-              The Supreme Mandate: <span className="text-white font-bold italic underline decoration-white/20">Action is your dharma; results are its echo.</span>
-            </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 mb-16">
-            <motion.div style={{ opacity: opacity2, y: y2 }}>
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.4em] text-white/40 mb-4">Input Over Output</h3>
-              <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                The right to effort is absolute. We are architects of our input, not masters of the output. This realization liberates the mind from the anxiety of expectation, allowing for pure, fearless execution unburdened by the ego.
-              </p>
-            </motion.div>
-
-            <motion.div style={{ opacity: opacity3, y: y3 }}>
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.4em] text-white/40 mb-4">Focus as Meditation</h3>
-              <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                When results are surrendered, focus becomes razor-sharp. We operate with the precision of a master, for the sake of the work itself, ensuring the highest state of presence in every action and every thought.
-              </p>
-            </motion.div>
-          </div>
-
+          {/* Luxurious White Box Design */}
           <motion.div 
-            style={{ opacity: opacity4, y: y4 }} 
-            className="relative pl-8 md:pl-12 py-6"
+            style={{ 
+              opacity: boxOpacity, 
+              scale: boxScale, 
+              rotateX: boxRotate,
+              perspective: 1000
+            }}
+            className="w-full max-w-4xl bg-white text-black p-12 md:p-24 shadow-[0_50px_100px_rgba(255,255,255,0.1)] relative"
           >
-            <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-white/20" />
-            <p className="text-base md:text-lg font-medium text-muted-foreground leading-relaxed max-w-4xl italic">
-              "This is the Protocol of Duty—a path where we reject the paralysis of inaction and the greed of reward, finding absolute peace in the intense integrity of the present act."
-            </p>
+            {/* Design accents */}
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-black/10" />
+            
+            <motion.div style={{ opacity: textRevealOpacity, y: textRevealY }}>
+              <h3 className="text-sm font-mono uppercase tracking-[0.4em] text-black/40 mb-8">The Supreme Mandate</h3>
+              <p className="text-4xl md:text-7xl font-black font-headline leading-[1.1] tracking-tighter mb-12">
+                Action is your <span className="underline decoration-black/10">Dharma</span>;<br />
+                Results are its <span className="italic">Echo</span>.
+              </p>
+              
+              <div className="h-[1px] w-full bg-black/5 mb-12" />
+              
+              <p className="text-sm md:text-base font-medium max-w-2xl mx-auto leading-relaxed text-black/60">
+                The right to effort is absolute. We are architects of our input, not masters of the output. 
+                Focus is sharpened only when the anxiety of expectation is surrendered.
+              </p>
+            </motion.div>
           </motion.div>
+
+          {/* Final Subtle Insight */}
+          <motion.div 
+            style={{ opacity: finalQuoteOpacity }}
+            className="mt-20 max-w-3xl"
+          >
+            <p className="text-lg md:text-xl font-medium text-white/30 italic leading-relaxed">
+              "Find absolute peace in the intense integrity of the present act."
+            </p>
+            <div className="mt-8 flex justify-center gap-4">
+              <div className="w-1.5 h-1.5 rounded-full bg-white/20" />
+              <div className="w-1.5 h-1.5 rounded-full bg-white/20" />
+              <div className="w-1.5 h-1.5 rounded-full bg-white/20" />
+            </div>
+          </motion.div>
+
         </div>
       </div>
     </div>
