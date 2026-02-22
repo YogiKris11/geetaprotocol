@@ -2,57 +2,50 @@
 
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
-import { Layers, Terminal, Smartphone, Database, Globe, Palette, Cpu } from 'lucide-react';
+import { Layers, Zap, Activity, Shield, Anchor, Target, Scale } from 'lucide-react';
 
-const skills = [
+const pillars = [
   {
-    name: 'Intentful React',
-    description: 'Building interfaces with the intent of clarity. Every component is a step in the dharma of user experience, crafted for performance over vanity.',
-    proficiency: 92,
-    icon: <Globe className="w-8 h-8" />,
-    tech: ['Server Components', 'App Router', 'Vercel']
+    name: 'Rightful Action',
+    description: 'The recognition that action is a fundamental duty. We act because it is our nature and our responsibility, not because we seek to gain.',
+    proficiency: 100,
+    icon: <Target className="w-8 h-8" />,
+    tech: ['Karmanye', 'Vadhikaraste', 'Duty']
   },
   {
-    name: 'Disciplined TypeScript',
-    description: 'Type-safety as a form of intellectual discipline. Ensuring the structure of reality is captured in the structure of the code.',
-    proficiency: 87,
-    icon: <Terminal className="w-8 h-8" />,
-    tech: ['Advanced Types', 'Generics', 'Utility Types']
+    name: 'Fruitless Intent',
+    description: 'Detachment from the results of one\'s work. This creates a state of equanimity where failure and success are viewed with the same steady eye.',
+    proficiency: 100,
+    icon: <Shield className="w-8 h-8" />,
+    tech: ['Ma Phaleshu', 'Kada Chana', 'Detachment']
   },
   {
-    name: 'Natively Actionable',
-    description: 'Creating cross-platform fluid movements. Whether Mobile or Web, the action remains consistent, regardless of the deployment fruit.',
-    proficiency: 90,
-    icon: <Smartphone className="w-8 h-8" />,
-    tech: ['Flutter', 'Dart', 'Riverpod']
+    name: 'Centered Motive',
+    description: 'Ensuring that the desire for reward does not drive the action. The task itself becomes the sole purpose of the mind\'s focus.',
+    proficiency: 100,
+    icon: <Anchor className="w-8 h-8" />,
+    tech: ['Ma Karma Phala', 'Hetuh', 'Motive']
   },
   {
-    name: 'Stable Node.js',
-    description: 'The foundation of the server-side. Building non-blocking architectures that handle requests with the equanimity of a centered mind.',
-    proficiency: 82,
-    icon: <Cpu className="w-8 h-8" />,
-    tech: ['Express', 'Auth.js', 'WebSockets']
+    name: 'Disciplined Vigor',
+    description: 'The rejection of inaction. True detachment is not laziness, but intense, purposeful movement performed with a calm, unattached spirit.',
+    proficiency: 100,
+    icon: <Activity className="w-8 h-8" />,
+    tech: ['Ma Te Sango', 'Akarmani', 'Vitality']
   },
   {
-    name: 'Persistent Truths',
-    description: 'Managing data ecosystems that persist through changes. Orchestrating the flow of information with structural integrity.',
-    proficiency: 77,
-    icon: <Database className="w-8 h-8" />,
-    tech: ['Firestore', 'PostgreSQL', 'Redis']
+    name: 'Equanimity',
+    description: 'Maintaining a balanced state of mind in all circumstances. The ability to remain centered amidst the dualities of existence.',
+    proficiency: 100,
+    icon: <Scale className="w-8 h-8" />,
+    tech: ['Yoga', 'Balance', 'Stability']
   },
   {
-    name: 'Cloud Infrastructure',
-    description: 'Scaling systems into the ether. Utilizing the cloud as a canvas for duty-driven deployments and global impact.',
-    proficiency: 85,
+    name: 'Systemic Integrity',
+    description: 'Treating the collective whole as the beneficiary of action. Moving beyond the self to serve the broader architecture of life.',
+    proficiency: 100,
     icon: <Layers className="w-8 h-8" />,
-    tech: ['Firebase', 'Docker', 'CI/CD Pipelines']
-  },
-  {
-    name: 'Intuitive Design',
-    description: 'Translating human emotion into digital discipline. Creating user journeys that are both elegant and ego-less.',
-    proficiency: 89,
-    icon: <Palette className="w-8 h-8" />,
-    tech: ['Figma', 'Framer Motion', 'Shadcn UI']
+    tech: ['Dharma', 'Unity', 'Impact']
   },
 ];
 
@@ -77,15 +70,15 @@ export const SkillsArsenal: React.FC = () => {
             transition={{ duration: 1 }}
           >
             <h2 className="text-lg md:text-xl font-bold uppercase leading-none tracking-tighter font-headline text-white/90">
-              Technical <br /> <span className="text-accent">Sadhana</span>
+              The Pillars of <br /> <span className="text-primary">Wisdom</span>
             </h2>
           </motion.div>
           
           <div className="hidden md:block text-right mb-4">
-            <p className="text-muted-foreground font-mono text-[10px] uppercase tracking-[0.5em] mb-2">Capabilities of Work</p>
+            <p className="text-muted-foreground font-mono text-[10px] uppercase tracking-[0.5em] mb-2">Structure of Action</p>
             <div className="flex gap-2 justify-end">
               <motion.div 
-                className="h-[1px] bg-accent" 
+                className="h-[1px] bg-primary" 
                 style={{ width: useTransform(scrollYProgress, [0, 1], ["0px", "120px"]) }}
               />
             </div>
@@ -96,22 +89,22 @@ export const SkillsArsenal: React.FC = () => {
           style={{ x: smoothX }} 
           className="flex gap-12 md:gap-24 px-8 md:px-[20vw] items-center whitespace-nowrap"
         >
-          {skills.map((skill, idx) => (
+          {pillars.map((skill, idx) => (
             <motion.div
               key={skill.name}
               className="relative w-[85vw] md:w-[450px] h-[65vh] flex-shrink-0 group"
               style={{ transformStyle: 'preserve-3d' }}
             >
-              <div className="absolute -top-12 -left-6 text-7xl font-black text-white/[0.03] select-none pointer-events-none group-hover:text-accent/[0.08] transition-colors duration-700 font-headline">
+              <div className="absolute -top-12 -left-6 text-7xl font-black text-white/[0.03] select-none pointer-events-none group-hover:text-primary/[0.08] transition-colors duration-700 font-headline">
                 {String(idx + 1).padStart(2, '0')}
               </div>
 
-              <div className="h-full w-full bg-card/40 backdrop-blur-3xl rounded-[2rem] border border-white/5 p-8 md:p-12 flex flex-col justify-between hover:border-accent/40 transition-all duration-700 shadow-2xl overflow-hidden whitespace-normal">
+              <div className="h-full w-full bg-card/40 backdrop-blur-3xl rounded-[2rem] border border-white/5 p-8 md:p-12 flex flex-col justify-between hover:border-primary/40 transition-all duration-700 shadow-2xl overflow-hidden whitespace-normal">
                 
-                <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-accent/5 rounded-full blur-[80px] group-hover:bg-accent/10 transition-all duration-1000" />
+                <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-white/[0.02] rounded-full blur-[80px] group-hover:bg-white/[0.05] transition-all duration-1000" />
 
                 <div>
-                  <div className="mb-8 p-4 w-fit rounded-2xl bg-white/5 border border-white/5 text-accent group-hover:scale-110 group-hover:bg-accent group-hover:text-black transition-all duration-500">
+                  <div className="mb-8 p-4 w-fit rounded-2xl bg-white/5 border border-white/5 text-primary group-hover:scale-110 group-hover:bg-primary group-hover:text-black transition-all duration-500">
                     {skill.icon}
                   </div>
                   <h3 className="text-2xl md:text-3xl font-black font-headline tracking-tighter uppercase mb-4 text-white">
@@ -132,12 +125,12 @@ export const SkillsArsenal: React.FC = () => {
 
                 <div className="mt-auto">
                   <div className="flex justify-between items-end mb-4">
-                    <span className="text-[10px] font-mono text-white/30 uppercase tracking-[0.3em]">Execution Rating</span>
-                    <span className="text-2xl font-black font-headline text-accent">{skill.proficiency}%</span>
+                    <span className="text-[10px] font-mono text-white/30 uppercase tracking-[0.3em]">Spiritual Alignment</span>
+                    <span className="text-2xl font-black font-headline text-primary">{skill.proficiency}%</span>
                   </div>
                   <div className="h-[2px] w-full bg-white/5 rounded-full overflow-hidden">
                     <motion.div 
-                      className="h-full bg-accent"
+                      className="h-full bg-primary"
                       initial={{ width: 0 }}
                       whileInView={{ width: `${skill.proficiency}%` }}
                       transition={{ duration: 1.5, ease: "easeOut" }}

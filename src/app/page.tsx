@@ -6,11 +6,11 @@ import { AboutMe } from '@/components/AboutMe';
 import { ProjectCard } from '@/components/ProjectCard';
 import { FinalCTA } from '@/components/FinalCTA';
 import { SkillsArsenal } from '@/components/SkillsArsenal';
-import { projects } from '@/app/data/projects';
+import { wisdomNodes } from '@/app/data/projects';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 
 export default function Home() {
-  const featuredProjects = projects.filter(p => p.featured);
+  const featuredNodes = wisdomNodes.filter(p => p.featured);
   const scrollRef = useRef<HTMLDivElement>(null);
   
   const { scrollYProgress } = useScroll({
@@ -18,7 +18,7 @@ export default function Home() {
     offset: ["start start", "end end"]
   });
 
-  const xTranslate = useTransform(scrollYProgress, [0, 1], ["0%", "-265%"]);
+  const xTranslate = useTransform(scrollYProgress, [0, 1], ["0%", "-220%"]);
   const smoothX = useSpring(xTranslate, { stiffness: 50, damping: 25, restDelta: 0.001 });
   
   const progressBarWidth = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
@@ -44,11 +44,11 @@ export default function Home() {
         <AboutMe />
       </section>
 
-      <section id="arsenal" className="scroll-section relative">
+      <section id="pillars" className="scroll-section relative">
         <SkillsArsenal />
       </section>
 
-      <section id="projects" ref={scrollRef} className="scroll-section relative h-[450vh] bg-black">
+      <section id="wisdom" ref={scrollRef} className="scroll-section relative h-[450vh] bg-black">
         <div className="sticky top-0 h-screen w-full flex flex-col justify-center overflow-hidden">
           
           <div className="absolute top-[12%] left-0 w-full px-8 md:px-24 flex justify-between items-end z-20 pointer-events-none">
@@ -77,8 +77,8 @@ export default function Home() {
             style={{ x: smoothX }} 
             className="flex gap-20 md:gap-40 px-8 md:px-[15vw] items-center whitespace-nowrap"
           >
-            {featuredProjects.map((project, idx) => (
-              <ProjectCard key={project.id} project={project} index={idx} />
+            {featuredNodes.map((node, idx) => (
+              <ProjectCard key={node.id} project={node} index={idx} />
             ))}
           </motion.div>
 
@@ -93,7 +93,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="contact" className="scroll-section relative z-10">
+      <section id="reverence" className="scroll-section relative z-10">
         <FinalCTA />
       </section>
 

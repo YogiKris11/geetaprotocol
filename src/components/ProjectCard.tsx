@@ -1,10 +1,9 @@
-
 "use client";
 
 import React, { useRef } from 'react';
 import { motion, useSpring, useMotionValue, useTransform } from 'framer-motion';
-import { Github, Globe, ArrowRight, Cpu, Code2, Database, Zap, Activity, Film, Wind, Network } from 'lucide-react';
-import { Project } from '@/app/data/projects';
+import { Github, Globe, ArrowRight, Cpu, Code2, Database, Zap, Activity, Film, Wind, Network, Sun, Moon, Compass, Waves } from 'lucide-react';
+import { WisdomNode } from '@/app/data/projects';
 import { Badge } from '@/components/ui/badge';
 import {
   Dialog,
@@ -15,18 +14,17 @@ import {
 } from "@/components/ui/dialog";
 
 interface ProjectCardProps {
-  project: Project;
+  project: WisdomNode;
   index: number;
 }
 
 const SchematicVisual = ({ id }: { id: string }) => {
   const getIcon = () => {
     switch (id) {
-      case 'neuro-link': return <Network className="w-20 h-20 text-white" />;
-      case 'breathe-track-pro': return <Activity className="w-20 h-20 text-white" />;
-      case 'bill-split-pro': return <Database className="w-20 h-20 text-white/50" />;
-      case 'my-movie-site': return <Film className="w-20 h-20 text-white" />;
-      case 'saaf-dilli-project': return <Wind className="w-20 h-20 text-white/50" />;
+      case 'right-to-act': return <Sun className="w-20 h-20 text-white" />;
+      case 'ma-phaleshu': return <Waves className="w-20 h-20 text-white" />;
+      case 'ma-karma-phala': return <Compass className="w-20 h-20 text-white" />;
+      case 'sanga-tyaga': return <Moon className="w-20 h-20 text-white" />;
       default: return <Cpu className="w-20 h-20 text-white" />;
     }
   };
@@ -58,9 +56,9 @@ const SchematicVisual = ({ id }: { id: string }) => {
       />
 
       <div className="absolute bottom-4 left-4 font-mono text-[8px] text-white/20 space-y-1">
-        <p>SYSTEM_ID: {id.toUpperCase()}</p>
-        <p>STATUS: ACTIVE_NODE_RUNNING</p>
-        <p>ENCRYPTION: AES-256_STABLE</p>
+        <p>WISDOM_NODE: {id.toUpperCase()}</p>
+        <p>STATUS: ACTIVE_PATH</p>
+        <p>ALIGNMENT: STEADFAST</p>
       </div>
     </div>
   );
@@ -133,7 +131,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           <div className="flex items-center justify-between mt-auto" style={{ transform: 'translateZ(40px)' }}>
             <div className="flex gap-4">
               <Zap className="w-5 h-5 text-white/50 animate-pulse" />
-              <span className="text-[10px] font-mono text-white/20 uppercase tracking-[0.3em] self-center">System Optimized</span>
+              <span className="text-[10px] font-mono text-white/20 uppercase tracking-[0.3em] self-center">Path Aligned</span>
             </div>
 
             <Dialog>
@@ -142,7 +140,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                   whileHover={{ scale: 1.05 }}
                   className="flex items-center gap-4 bg-white text-black px-10 py-4 rounded-full text-xs font-black uppercase tracking-widest transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.1)]"
                 >
-                  Inspect Architecture
+                  Deepen Insight
                   <ArrowRight className="w-4 h-4" />
                 </motion.button>
               </DialogTrigger>
@@ -170,8 +168,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                   <div className="space-y-8">
                     <div>
                       <h4 className="flex items-center gap-2 text-white/40 font-mono text-xs uppercase tracking-[0.4em] mb-4">
-                        <Cpu className="w-4 h-4" />
-                        System Breakdown
+                        <Sun className="w-4 h-4" />
+                        Spiritual Breakdown
                       </h4>
                       <p className="text-muted-foreground leading-relaxed text-lg">
                         {project.fullDescription}
@@ -181,7 +179,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                     <div className="p-8 bg-white/[0.02] border border-white/5 rounded-[2rem]">
                       <h4 className="flex items-center gap-2 text-white/40 font-mono text-xs uppercase tracking-[0.4em] mb-6">
                         <Code2 className="w-4 h-4" />
-                        Core Accomplishments
+                        Core Realizations
                       </h4>
                       <ul className="space-y-4 text-sm md:text-base text-muted-foreground">
                         {project.engineeringWins.map((win, i) => (
@@ -191,15 +189,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                           </li>
                         ))}
                       </ul>
-                    </div>
-
-                    <div className="flex gap-4">
-                      {project.github && (
-                        <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 p-5 rounded-2xl transition-all group">
-                          <Github className="w-5 h-5 group-hover:text-white transition-colors" />
-                          <span className="font-bold text-xs uppercase tracking-[0.2em]">Repository</span>
-                        </a>
-                      )}
                     </div>
                   </div>
                 </div>

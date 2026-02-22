@@ -35,33 +35,33 @@ export const AboutMe: React.FC = () => {
         <div className="absolute left-8 top-1/2 -translate-y-1/2 h-64 w-[2px] bg-white/5 hidden xl:block">
           <motion.div 
             style={{ scaleY, originY: 0 }} 
-            className="w-full h-full bg-primary shadow-[0_0_15px_#FFFFFF]"
+            className="w-full h-full bg-primary"
           />
         </div>
 
         <div className="max-w-5xl w-full text-left relative z-10">
           <motion.div style={{ opacity: opacity1, y: y1 }} className="mb-8">
             <span className="text-[10px] md:text-sm font-headline font-bold uppercase tracking-[0.4em] text-white/50">
-              The Art of Work
+              The Protocol of Duty
             </span>
           </motion.div>
 
           <motion.div style={{ opacity: opacity1, y: y1 }} className="mb-16">
             <h2 className="text-xl md:text-2xl font-medium tracking-tight font-headline leading-[1.2] text-white">
-              Engineering is not just a profession; it is a <span className="text-white font-bold underline decoration-white/20">Sadhana</span>—a practice of action where excellence is the only goal.
+              Action is not a means to an end; it is a <span className="text-white font-bold underline decoration-white/20">Sadhana</span>—a practice where excellence is its own reward.
             </h2>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 mb-16">
             <motion.div style={{ opacity: opacity2, y: y2 }}>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                Guided by the principles of <span className="text-white font-bold">Bhagavad Gita 2.47</span>, I approach complex systems with the discipline of performing duty without attachment to the fruit.
+                Guided by the principles of <span className="text-white font-bold">Gita 2.47</span>, we approach existence with the discipline of performing duty without attachment to the fruit.
               </p>
             </motion.div>
 
             <motion.div style={{ opacity: opacity3, y: y3 }}>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                Whether architecting <span className="text-white font-bold">AI systems or Scalable Backends</span>, the focus remains on the integrity of the code and the purity of the execution path.
+                Whether architecting complex systems or navigating the human journey, the focus remains on the integrity of the action and the purity of the path.
               </p>
             </motion.div>
           </div>
@@ -72,7 +72,7 @@ export const AboutMe: React.FC = () => {
           >
             <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-white/20" />
             <p className="text-base md:text-lg font-medium text-muted-foreground leading-relaxed max-w-4xl">
-              "You have a right to your actions, but never to your actions' fruits." This detachment allows for <span className="text-white font-bold">fearless innovation</span> and a relentless pursuit of engineering truth, unburdened by the ego's desire for praise.
+              "Your right is to your action alone, never to its fruits." This detachment allows for <span className="text-white font-bold">fearless innovation</span> and a relentless pursuit of truth, unburdened by the ego's desire for result.
             </p>
           </motion.div>
         </div>

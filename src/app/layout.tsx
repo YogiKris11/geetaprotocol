@@ -2,8 +2,8 @@ import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Yogesh Krishna | The Path of Disciplined Action',
-  description: 'An engineering exploration of Bhagavad Gita 2.47 — Duty, Excellence, and Detachment.',
+  title: 'Karmanye Vadhikaraste | The Path of Disciplined Action',
+  description: 'A cinematic exploration of Bhagavad Gita 2.47 — Action, Excellence, and Detachment.',
 };
 
 export default function RootLayout({
