@@ -57,8 +57,8 @@ export const EngineeringPhilosophy: React.FC = () => {
 
     const draw = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = 'rgba(59, 130, 246, 0.5)';
-      ctx.strokeStyle = 'rgba(59, 130, 246, 0.2)';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
       ctx.lineWidth = 1;
 
       particles.forEach((p, i) => {
@@ -107,7 +107,7 @@ export const EngineeringPhilosophy: React.FC = () => {
             viewport={{ once: true }}
             className="text-4xl md:text-5xl font-bold uppercase tracking-tight mb-12"
           >
-            Engineering <span className="text-electric-blue">Philosophy</span>
+            Engineering <span className="text-white">Philosophy</span>
           </motion.h2>
 
           <div className="space-y-8">
@@ -118,9 +118,9 @@ export const EngineeringPhilosophy: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="border-l-2 border-border-subtle pl-6 hover:border-electric-blue transition-colors group"
+                className="border-l-2 border-white/10 pl-6 hover:border-white transition-colors group"
               >
-                <h3 className="text-xl font-bold mb-2 uppercase tracking-wide group-hover:text-electric-blue transition-colors">
+                <h3 className="text-xl font-bold mb-2 uppercase tracking-wide group-hover:text-white transition-colors">
                   {item.title}
                 </h3>
                 <p className="text-muted-foreground leading-relaxed">
@@ -134,8 +134,8 @@ export const EngineeringPhilosophy: React.FC = () => {
         <div className="h-[500px] lg:h-[600px] relative rounded-3xl overflow-hidden glass-card">
           <canvas ref={canvasRef} className="w-full h-full absolute inset-0" />
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="w-64 h-64 border border-electric-blue/30 rounded-full animate-spin-slow" />
-            <div className="w-48 h-48 border border-neural-cyan/30 rounded-full absolute animate-glow-pulse" />
+            <div className="w-64 h-64 border border-white/10 rounded-full animate-spin-slow" />
+            <div className="w-48 h-48 border border-white/5 rounded-full absolute animate-glow-pulse" />
           </div>
         </div>
       </div>

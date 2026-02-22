@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useRef } from 'react';
@@ -35,20 +36,20 @@ export const AboutMe: React.FC = () => {
         <div className="absolute left-8 top-1/2 -translate-y-1/2 h-64 w-[2px] bg-white/5 hidden xl:block">
           <motion.div 
             style={{ scaleY, originY: 0 }} 
-            className="w-full h-full bg-primary shadow-[0_0_15px_#3B82F6]"
+            className="w-full h-full bg-primary shadow-[0_0_15px_#FFFFFF]"
           />
         </div>
 
         <div className="max-w-5xl w-full text-left relative z-10">
           <motion.div style={{ opacity: opacity1, y: y1 }} className="mb-8">
-            <span className="text-[10px] md:text-sm font-headline font-bold uppercase tracking-[0.4em] text-primary">
+            <span className="text-[10px] md:text-sm font-headline font-bold uppercase tracking-[0.4em] text-white/50">
               Identity
             </span>
           </motion.div>
 
           <motion.div style={{ opacity: opacity1, y: y1 }} className="mb-16">
             <h2 className="text-xl md:text-2xl font-medium tracking-tight font-headline leading-[1.2] text-white">
-              I am a technology professional focused on developing <span className="text-primary font-bold">intelligent applications</span> and crafting seamless digital experiences.
+              I am a technology professional focused on developing <span className="text-white font-bold underline decoration-white/20">intelligent applications</span> and crafting seamless digital experiences.
             </h2>
           </motion.div>
 
@@ -70,9 +71,9 @@ export const AboutMe: React.FC = () => {
             style={{ opacity: opacity4, y: y4 }} 
             className="relative pl-8 md:pl-12 py-4"
           >
-            <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-primary/40" />
+            <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-white/20" />
             <p className="text-base md:text-lg font-medium text-muted-foreground leading-relaxed max-w-4xl">
-              This combination of technical skill and real-world experience informs my approach to creating digital solutions that are not only robust and elegant but also <span className="text-accent font-bold">drive momentum</span>, foster collaboration, and generate meaningful impact.
+              This combination of technical skill and real-world experience informs my approach to creating digital solutions that are not only robust and elegant but also <span className="text-white font-bold">drive momentum</span>, foster collaboration, and generate meaningful impact.
             </p>
           </motion.div>
         </div>

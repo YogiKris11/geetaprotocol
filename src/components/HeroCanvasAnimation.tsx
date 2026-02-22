@@ -4,8 +4,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 
-const TOTAL_FRAMES = 120;
-
 export const HeroCanvasAnimation: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -23,7 +21,6 @@ export const HeroCanvasAnimation: React.FC = () => {
     restDelta: 0.001
   });
 
-  // Simplified visual fallback loading
   useEffect(() => {
     let progress = 0;
     const interval = setInterval(() => {
@@ -37,7 +34,6 @@ export const HeroCanvasAnimation: React.FC = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // Canvas Drawing logic
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -48,17 +44,15 @@ export const HeroCanvasAnimation: React.FC = () => {
     const render = (progress: number) => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       
-      // Monolithic generative visual
-      ctx.strokeStyle = '#3B82F6';
+      ctx.strokeStyle = '#FFFFFF';
       ctx.lineWidth = 1;
       ctx.shadowBlur = 20;
-      ctx.shadowColor = 'rgba(59, 130, 246, 0.5)';
+      ctx.shadowColor = 'rgba(255, 255, 255, 0.3)';
       
       const size = 300 + progress * 400;
       const opacity = Math.max(0.1, 0.8 - progress);
       ctx.globalAlpha = opacity;
       
-      // Rotating geometric core
       ctx.save();
       ctx.translate(canvas.width / 2, canvas.height / 2);
       ctx.rotate(progress * Math.PI * 2);
@@ -91,7 +85,6 @@ export const HeroCanvasAnimation: React.FC = () => {
     };
   }, [smoothProgress]);
 
-  // Text transformation ranges
   const text1Opacity = useTransform(smoothProgress, [0, 0.25], [1, 0]);
   const text2Opacity = useTransform(smoothProgress, [0.35, 0.55, 0.75], [0, 1, 0]);
   const text3Opacity = useTransform(smoothProgress, [0.85, 1], [0, 1]);
@@ -104,12 +97,11 @@ export const HeroCanvasAnimation: React.FC = () => {
           className="w-full h-full block"
         />
 
-        {/* Loading overlay */}
         {isLoading && (
           <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-bg-primary">
             <div className="w-64 h-1 bg-border rounded-full overflow-hidden">
               <motion.div 
-                className="h-full bg-electric-blue" 
+                className="h-full bg-primary" 
                 animate={{ width: `${loadProgress}%` }}
               />
             </div>
@@ -119,11 +111,10 @@ export const HeroCanvasAnimation: React.FC = () => {
           </div>
         )}
 
-        {/* Text Segments */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none px-6">
           <motion.div style={{ opacity: text1Opacity }} className="text-center absolute">
             <h1 className="text-5xl md:text-8xl font-bold uppercase tracking-tighter glow-text mb-4">
-              Designing <br /> <span className="text-electric-blue">Intelligent</span> Systems
+              Designing <br /> <span className="text-white">Intelligent</span> Systems
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground font-mono">
               Architecture. Performance. AI.
@@ -140,7 +131,7 @@ export const HeroCanvasAnimation: React.FC = () => {
           </motion.div>
 
           <motion.div style={{ opacity: text3Opacity }} className="text-center absolute">
-            <h2 className="text-5xl md:text-8xl font-bold uppercase tracking-tighter text-neural-cyan mb-8">
+            <h2 className="text-5xl md:text-8xl font-bold uppercase tracking-tighter text-white mb-8">
               Explore My Work
             </h2>
             <motion.div 
@@ -148,7 +139,7 @@ export const HeroCanvasAnimation: React.FC = () => {
               transition={{ repeat: Infinity, duration: 2 }}
               className="flex justify-center"
             >
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-electric-blue">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white">
                 <path d="M7 13l5 5 5-5M7 6l5 5 5-5" />
               </svg>
             </motion.div>
