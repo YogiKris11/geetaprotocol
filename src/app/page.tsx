@@ -36,7 +36,7 @@ export default function Home() {
         </div>
       </nav>
 
-      <section id="hero" className="scroll-section relative h-[250vh]">
+      <section id="hero" className="scroll-section relative h-[500vh]">
         <HeroCanvasAnimation />
       </section>
 
