@@ -7,6 +7,7 @@ import { AboutMe } from '@/components/AboutMe';
 import { FinalCTA } from '@/components/FinalCTA';
 import { DualityScroll } from '@/components/DualityScroll';
 import { DisciplineOfAction } from '@/components/DisciplineOfAction';
+import { UnattachedState } from '@/components/UnattachedState';
 import { motion, useScroll, useSpring } from 'framer-motion';
 
 export default function Home() {
@@ -40,6 +41,10 @@ export default function Home() {
 
       <section id="discipline" className="relative">
         <DisciplineOfAction />
+      </section>
+
+      <section id="unattached" className="relative">
+        <UnattachedState />
       </section>
 
       <section id="reverence" className="relative z-10">
